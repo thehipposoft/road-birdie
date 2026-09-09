@@ -1,19 +1,62 @@
 import Image from 'next/image'
+import type { ComponentType } from 'react'
 import { CaravanInfo } from '@/components/CaravanInfo'
-import { IconPlaceholder, ImagePlaceholder } from '@/components/Placeholder'
+import { ImagePlaceholder } from '@/components/Placeholder'
 import type { WordPressCamperTechnicalSpecs, WordPressDestinationCharacteristics } from '@/lib/wordpress/types'
+
+const DistanceIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3 11 21 3l-8 18-2-8-8-2Z" stroke="#4570af" strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+)
+
+const DurationIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="9" stroke="#4570af" strokeWidth="1.5" />
+    <path d="M12 7v5l3.5 2" stroke="#4570af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const BestSeasonIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="4" stroke="#4570af" strokeWidth="1.5" />
+    <path
+      d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"
+      stroke="#4570af"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+)
+
+const PerfectVanIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 8h11v8H2z" stroke="#4570af" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M13 11h4l3 3v2h-7z" stroke="#4570af" strokeWidth="1.5" strokeLinejoin="round" />
+    <circle cx="6" cy="18" r="1.5" stroke="#4570af" strokeWidth="1.5" />
+    <circle cx="17" cy="18" r="1.5" stroke="#4570af" strokeWidth="1.5" />
+  </svg>
+)
+
+const StartingFromIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21s7-7.58 7-12a7 7 0 1 0-14 0c0 4.42 7 12 7 12Z" stroke="#4570af" strokeWidth="1.5" strokeLinejoin="round" />
+    <circle cx="12" cy="9" r="2.5" stroke="#4570af" strokeWidth="1.5" />
+  </svg>
+)
 
 interface CharacteristicConfig {
   key: keyof WordPressDestinationCharacteristics
   label: string
+  icon: ComponentType<{ className?: string }>
 }
 
 const CHARACTERISTIC_CONFIG: CharacteristicConfig[] = [
-  { key: 'distance', label: 'Distance' },
-  { key: 'duration', label: 'Duration' },
-  { key: 'best_season', label: 'Best Season' },
-  { key: 'perfect_van', label: 'The Perfect Van' },
-  { key: 'starting_from', label: 'Starting From' },
+  { key: 'distance', label: 'Distance', icon: DistanceIcon },
+  { key: 'duration', label: 'Duration', icon: DurationIcon },
+  { key: 'best_season', label: 'Best Season', icon: BestSeasonIcon },
+  { key: 'perfect_van', label: 'The Perfect Van', icon: PerfectVanIcon },
+  { key: 'starting_from', label: 'Starting From', icon: StartingFromIcon },
 ]
 
 // TODO(wordpress): esta data va a venir del backend, por ahora es mock del print
@@ -62,9 +105,9 @@ export const DestinationsSingle = ({
 
       <div className="absolute inset-x-0 bottom-0 flex justify-center translate-y-1/2 px-6">
         <div className="flex divide-x divide-main-black/10 rounded-2xl bg-white shadow-xl">
-          {CHARACTERISTIC_CONFIG.map(({ key, label }) => (
+          {CHARACTERISTIC_CONFIG.map(({ key, label, icon: Icon }) => (
             <div key={key} className="flex flex-col items-center gap-2 px-10 py-6 text-center">
-              <IconPlaceholder className="w-6 h-6" />
+              <Icon className="w-6 h-6" />
               <p className="font-ui text-[10px] font-medium tracking-widest text-light-gray uppercase">{label}</p>
               <p className="font-ui text-base font-semibold text-main-black">{characteristics[key]}</p>
             </div>

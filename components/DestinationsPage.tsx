@@ -7,6 +7,7 @@ type Region = {
   name: string
   description: string
   image: string
+  href?: string
 }
 
 const REGIONS: Region[] = [
@@ -45,6 +46,7 @@ const REGIONS: Region[] = [
     name: 'Whitsundays',
     description: 'A tropical paradise of 74 islands surrounded by the Great Barrier Reef.',
     image: '/assets/images/destinations/whitsundays.webp',
+    href: '/destinations/whitsundays',
   },
 ]
 
@@ -91,12 +93,18 @@ export const DestinationsPage = () => (
             <p className="font-body text-sm leading-relaxed text-white/80">
               {region.description}
             </p>
-            <Link
-              href="#"
-              className="inline-flex w-fit items-center rounded-full border border-white/70 px-6 py-2.5 font-ui text-sm text-white transition-colors duration-300 hover:bg-white hover:text-main-black"
-            >
-              Explore
-            </Link>
+            {region.href ? (
+              <Link
+                href={region.href}
+                className="inline-flex w-fit items-center rounded-full border border-white/70 px-6 py-2.5 font-ui text-sm text-white transition-colors duration-300 hover:bg-white hover:text-main-black"
+              >
+                Explore
+              </Link>
+            ) : (
+              <span className="inline-flex w-fit items-center rounded-full border border-white/70 px-6 py-2.5 font-ui text-sm text-white">
+                Explore
+              </span>
+            )}
           </div>
         </article>
       ))}

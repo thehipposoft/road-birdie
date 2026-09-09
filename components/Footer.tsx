@@ -41,7 +41,7 @@ export const Footer = () => (
             </Link>
           </div>
           <p className="font-body text-base text-main-black/70">+61 482 380 149</p>
-          <p className="font-body text-base text-main-black/70">juliangago@gmail.com</p>
+          <p className="font-body text-base text-main-black/70">roadbirdie@gmail.com</p>
           <p className="font-body text-base text-main-black/70">Melbourne, Australia</p>
         </div>
 

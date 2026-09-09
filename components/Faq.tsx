@@ -10,17 +10,41 @@ type FaqItemData = {
 
 const FAQS: FaqItemData[] = [
   {
-    id: 'equipment',
-    question: "What's included in the camper rental?",
+    id: 'kilometers',
+    question: 'How many kilometers are included in the rental?',
     answer:
-      'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.',
+      "200 km per day are included, which accumulate across your entire rental period. You don't have to stay under 200 km each individual day; the limit is calculated based on the total number of days in your booking. For example, if you rent the van for 5 days, you will have 1,000 km included to use however you like throughout your trip. If you exceed the total allowance, an additional fee of $0.15 will apply per extra kilometer.",
   },
-  { id: 'travel',   question: 'Can I travel anywhere in Australia?',        answer: 'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.' },
-  { id: 'pickup',   question: 'Where can I pick up and return the camper?', answer: 'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.' },
-  { id: 'roadside', question: 'Is roadside assistance included?',            answer: 'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.' },
-  { id: 'pets',     question: 'Can I bring my pet?',                        answer: 'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.' },
-  { id: 'period',   question: 'Is there a minimum rental period?',          answer: 'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.' },
-  { id: 'why',      question: 'Why choose Road Birdie?',                    answer: 'Each Road Birdie camper comes fully equipped with bedding, kitchen essentials, camping gear, storage space, and everything you need for a comfortable road trip across Australia.' },
+  {
+    id: 'mechanical',
+    question: 'What happens if the van has a mechanical issue during the trip?',
+    answer:
+      "If the van experiences a mechanical breakdown not caused by the customer, you will not have to pay for the repair. If necessary, roadside assistance/towing and repairs will be arranged so you can continue your journey as soon as possible. Additionally, any travel days lost due to the mechanical issue will be added to your booking so you don't miss out on your trip. Our vans are well-maintained and receive regular servicing to minimize these types of issues.",
+  },
+  {
+    id: 'included',
+    question: 'What is included in the campervan rental?',
+    answer:
+      'We want you to have all the essentials to hit the road. The van includes bed sheets, pillows, and a blanket; cooking utensils; pots, cups, glasses, and plates; 2 gas canisters (no need to refill or replace them); 2 chairs and a table; USB and USB-C ports for phone charging; water for cleaning; basic cleaning supplies; a fan and exhaust fan; interior and exterior lighting; and storage space / drawers.',
+  },
+  {
+    id: 'insurance',
+    question: 'How does insurance work, and how much is the excess?',
+    answer:
+      "Customers can choose between different insurance options. The excess amount depends on the plan selected: $20 per day insurance has a $4,000 excess, and $40 per day insurance has a $500 excess. In the event of an incident covered by insurance, the customer's financial liability is determined by the excess corresponding to their chosen plan.",
+  },
+  {
+    id: 'requirements',
+    question: 'What do I need to rent a Road Birdie?',
+    answer:
+      "To rent a van, you need a valid driver's license, a passport (if your driver's license is non-Australian), payment of the corresponding deposit, and an active insurance selection.",
+  },
+  {
+    id: 'pickup',
+    question: 'Where and when do I pick up and return the van?',
+    answer:
+      'Pick-up and drop-off take place at the same location in Eaglemont VIC 3084. Pick-up occurs on the start date of your booking, and we strive to offer flexible hours based on your needs. The same applies to the return. Exact times are coordinated in advance to properly organize the van handoff and return.',
+  },
 ]
 
 interface FaqItemProps extends FaqItemData {

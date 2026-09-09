@@ -6,10 +6,11 @@ type Destination = {
   name: string
   image: string
   span: string
+  href?: string
 }
 
 const DESTINATIONS: Destination[] = [
-  { id: 'whitsundays',  name: 'Whitsundays',             image: '/assets/images/destinations/whitsundays-1.webp', span: 'col-span-2' },
+  { id: 'whitsundays',  name: 'Whitsundays',             image: '/assets/images/destinations/whitsundays-1.webp', span: 'col-span-2', href: '/destinations/whitsundays' },
   { id: 'lake-argyle',  name: 'Lake Argyle Holiday Park', image: '/assets/images/destinations/lake-1.png',         span: 'col-span-1' },
   { id: 'jervis-bay',   name: 'Jervis Bay',               image: '/assets/images/destinations/jervis-bay-1.png',   span: 'col-span-1' },
   { id: 'broome',       name: 'Broome',                   image: '/assets/images/destinations/broome-1.webp',      span: 'col-span-2' },
@@ -35,22 +36,31 @@ export const Destinations = () => (
       </div>
 
       <div className="lg:mt-12 mt-6 grid lg:grid-cols-3 grid-rows-3 lg:grid-rows-2 gap-4">
-        {DESTINATIONS.map(({ id, name, image, span }) => (
-          <Link
-            href={`/destinations/whitsundays`}
-            key={id}
-            className={`${span} relative h-88 rounded-2xl overflow-hidden group`}
-          >
-            <Image src={image} alt={name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent hover:opacity-0 duration-500" />
-            <div className="absolute bottom-6 left-6">
-              <p className="font-ui text-xs font-medium uppercase tracking-widest text-white/60">
-                Destination
-              </p>
-              <p className="font-display text-2xl font-medium text-white">{name}</p>
+        {DESTINATIONS.map(({ id, name, image, span, href }) => {
+          const className = `${span} relative h-88 rounded-2xl overflow-hidden group`
+          const content = (
+            <>
+              <Image src={image} alt={name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent hover:opacity-0 duration-500" />
+              <div className="absolute bottom-6 left-6">
+                <p className="font-ui text-xs font-medium uppercase tracking-widest text-white/60">
+                  Destination
+                </p>
+                <p className="font-display text-2xl font-medium text-white">{name}</p>
+              </div>
+            </>
+          )
+
+          return href ? (
+            <Link href={href} key={id} className={className}>
+              {content}
+            </Link>
+          ) : (
+            <div key={id} className={className}>
+              {content}
             </div>
-          </Link>
-        ))}
+          )
+        })}
       </div>
 
     </div>
