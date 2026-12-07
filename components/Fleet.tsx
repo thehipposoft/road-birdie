@@ -95,6 +95,7 @@ export const Fleet = ({ titulo, descripcion }: FleetProps) => {
                 description={camper.description}
                 features={camper.features}
                 image={camper.image}
+                slug={camper.id}
               />
             </div>
           ))}

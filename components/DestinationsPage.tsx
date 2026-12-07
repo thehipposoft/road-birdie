@@ -93,6 +93,7 @@ export const DestinationsPage = () => (
             <p className="font-body text-sm leading-relaxed text-white/80">
               {region.description}
             </p>
+            {/*             
             {region.href ? (
               <Link
                 href={region.href}
@@ -104,14 +105,15 @@ export const DestinationsPage = () => (
               <span className="inline-flex w-fit items-center rounded-full border border-white/70 px-6 py-2.5 font-ui text-sm text-white">
                 Explore
               </span>
-            )}
-          </div>
+            )}/
+            */}
+          </div> 
         </article>
       ))}
     </div>
 
-    <section className="mt-40 flex justify-between items-center  gap-12 lg:grid-cols-2">
-      <div className="flex flex-col gap-6 w-1/2">
+    <section className="mt-40 flex lg:flex-row flex-col justify-between items-center gap-12">
+      <div className="flex flex-col gap-6 lg:w-1/2">
         <h2 className="font-display text-4xl font-extrabold text-main-black">
           One of our favorites
         </h2>
@@ -137,16 +139,16 @@ export const DestinationsPage = () => (
           </span>
         </div>
 
-        <Button
+{/*         <Button
           texto="Explore a Camper for this road"
           color="main-blue"
           colorHover="main-navy"
           href="#"
           arrow
-        />
+        /> */}
       </div>
 
-      <div className="relative h-150 w-115 overflow-hidden rounded-2xl">
+      <div className="relative h-90 lg:h-150 lg:w-115 w-full overflow-hidden rounded-2xl">
         <Image
           src="/assets/images/destinations/twelve-apostols.webp"
           alt="Twelve Apostles"

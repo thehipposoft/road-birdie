@@ -1,17 +1,13 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/metadata'
 import { AboutPage } from '@/components/AboutPage'
 
-export const metadata: Metadata = {
-  title: 'About Us | Road Birdie',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About Us',
   description:
     "We're a community-driven Australian company that designs and turns vans into mobile homes — offering travellers from around the world a road trip beyond the usual routes, unlocking the freedom to explore Australia.",
-  openGraph: {
-    title: 'About Us | Road Birdie',
-    description:
-      'Community-driven, sustainability-focused campervan experiences across Australia. Discover our story.',
-    type: 'website',
-  },
-}
+  path: '/about',
+})
 
 export default function About() {
   return <AboutPage />

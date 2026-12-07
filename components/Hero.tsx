@@ -24,9 +24,9 @@ export const Hero = () => {
 
   return (
     <section className="flex-1 flex items-center rounded-4xl min-h-screen relative">
-      <Image src={"/assets/images/hero.webp"} fill alt='Road background' className='rounded-4xl relative -z-10' />
+      <Image src={"/assets/images/hero.webp"} fill alt='Road background' className='rounded-4xl relative -z-10 object-cover' />
       <div className='absolute w-full h-full bg-black/15'/>
-      <div ref={heroRef} className="max-w-[1035px] mx-auto w-full px-6 relative z-10">
+      <div ref={heroRef} className="max-w-[1035px] mx-auto w-full px-4 md:px-6 relative z-10">
         <h1 className="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[130px] leading-none text-white uppercase">
           {HERO_TITLE_LINES.map((segments, lineIndex) => (
             <span key={lineIndex} className="block">
@@ -51,7 +51,7 @@ export const Hero = () => {
             texto="Explore Campers"
             color="main-yellow"
             colorHover="main-navy"
-            href="/campers"
+            href="/#campers"
             customClass="w-full sm:w-auto"
           />
           <Button

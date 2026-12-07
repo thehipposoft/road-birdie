@@ -1,12 +1,32 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DestinationsSingle } from '@/components/DestinationsSingle'
 import { TravelTips } from '@/components/TravelTips'
 import { getCamperBySlug } from '@/lib/wordpress/campers'
 import { getDestinationBySlug } from '@/lib/wordpress/destinations'
 import { getMediaUrl } from '@/lib/wordpress/media'
+import { buildPageMetadata, decodeHtmlEntities } from '@/lib/metadata'
 
 interface DestinationsSlugPageProps {
   params: Promise<{ slug: string }>
+}
+
+export const generateMetadata = async ({ params }: DestinationsSlugPageProps): Promise<Metadata> => {
+  const { slug } = await params
+  const destination = await getDestinationBySlug(slug)
+
+  if (!destination) {
+    return { title: 'Destination not found' }
+  }
+
+  const title = decodeHtmlEntities(destination.title.rendered)
+  const subtitle = decodeHtmlEntities(destination.acf.sub_title)
+
+  return buildPageMetadata({
+    title,
+    description: subtitle || `Discover ${title} by campervan with Road Birdie.`,
+    path: `/destinations/${slug}`,
+  })
 }
 
 export default async function DestinationsSlugPage({ params }: DestinationsSlugPageProps) {

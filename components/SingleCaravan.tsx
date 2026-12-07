@@ -68,7 +68,7 @@ export const SingleCaravan = ({ name, image, technicalSpecs, information, galler
           <p className="mt-3 font-body text-base text-light-gray">{FEATURES_OVERVIEW.description}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10">
           {FEATURE_CONFIG.map(({ key, title, icon }) => (
             <div key={key} className="flex flex-col gap-3">
               <Image src={icon} alt={title} width={32} height={32} />

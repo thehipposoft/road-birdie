@@ -25,21 +25,6 @@ const ChassisIcon = ({ className = '' }: { className?: string }) => (
   </svg>
 )
 
-const YearIcon = ({ className = '' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 17 19" xmlns="http://www.w3.org/2000/svg" fill="none">
-    <path fill="#4570af" d="M4.14 4.15V.83a.83.83 0 0 1 1.66 0v3.32a.83.83 0 0 1-1.66 0M10.8 4.15V.83a.83.83 0 0 1 1.66 0v3.32a.83.83 0 1 1-1.66 0" />
-    <path fill="#4570af" d="M14.94 4.18a.83.83 0 0 0-.83-.83H2.49a.83.83 0 0 0-.83.83V15.8c0 .458.372.83.83.83h11.62a.83.83 0 0 0 .83-.83zM16.6 15.8a2.49 2.49 0 0 1-2.49 2.49H2.49A2.49 2.49 0 0 1 0 15.8V4.18a2.49 2.49 0 0 1 2.49-2.49h11.62a2.49 2.49 0 0 1 2.49 2.49z" />
-    <path fill="#4570af" d="M15.77 6.66a.83.83 0 0 1 0 1.66H.83a.83.83 0 1 1 0-1.66z" />
-  </svg>
-)
-
-const ConnectivityIcon = ({ className = '' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 19 15" xmlns="http://www.w3.org/2000/svg" fill="none">
-    <path fill="#4570af" d="m9.138 12.495.085.004a.83.83 0 0 1 0 1.652l-.085.004H9.13a.83.83 0 1 1 0-1.66zM9.13 0a13.28 13.28 0 0 1 8.854 3.382.83.83 0 0 1-1.108 1.237 11.62 11.62 0 0 0-15.492 0A.83.83 0 0 1 .276 3.382 13.28 13.28 0 0 1 9.13 0" />
-    <path fill="#4570af" d="M9.577 4.169a9.13 9.13 0 0 1 5.617 2.295l.327.304.058.063a.83.83 0 0 1-1.156 1.18l-.064-.058-.268-.248a7.47 7.47 0 0 0-4.596-1.878l-.365-.009a7.47 7.47 0 0 0-4.961 1.887l-.268.248a.83.83 0 0 1-1.162-1.185l.326-.304A9.13 9.13 0 0 1 9.13 4.158zM9.13 8.335a4.98 4.98 0 0 1 3.308 1.258l.178.166.058.062a.83.83 0 0 1-1.156 1.18l-.064-.056-.119-.111a3.32 3.32 0 0 0-4.529.11L6.742 11A.83.83 0 0 1 5.644 9.76l.178-.166A4.98 4.98 0 0 1 9.13 8.335" />
-  </svg>
-)
-
 const WaterIcon = ({ className = '' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 17 18" xmlns="http://www.w3.org/2000/svg" fill="none">
     <path fill="#4570af" d="M6.64 8.479c0-.66-.316-1.354-1.114-2.005a6.4 6.4 0 0 1-1.374-1.57 6.2 6.2 0 0 1-1.384 1.575c-.794.635-1.108 1.34-1.108 2 0 1.395 1.133 2.531 2.49 2.531s2.49-1.136 2.49-2.531m1.66 0c0 2.29-1.855 4.191-4.15 4.191S0 10.769 0 8.479c0-1.25.616-2.404 1.73-3.296a4.64 4.64 0 0 0 1.606-2.636l.018-.071a.83.83 0 0 1 1.61.071c.2 1.006.807 1.985 1.611 2.64C7.67 6.082 8.3 7.215 8.3 8.48" />
@@ -72,6 +57,25 @@ const CapacityIcon = ({ className = '' }: { className?: string }) => (
   </svg>
 )
 
+const TemperatureIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 2a2 2 0 0 0-2 2v9.17a4 4 0 1 0 4 0V4a2 2 0 0 0-2-2Z" stroke="#4570af" strokeWidth="1.5" strokeLinejoin="round" />
+    <circle cx="10" cy="17" r="1.5" fill="#4570af" />
+  </svg>
+)
+
+const SoundIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7 7l10 10-5 5V2l5 5L7 17" stroke="#4570af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const SecurityIcon = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" stroke="#4570af" strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+)
+
 // Mismo path que InsuranceIcon en main-yellow (#E7C57E), para "Secure booking & flexible cancellation"
 const SecureBookingIcon = ({ className = '' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 15 19" xmlns="http://www.w3.org/2000/svg" fill="none">
@@ -82,13 +86,14 @@ const SecureBookingIcon = ({ className = '' }: { className?: string }) => (
 
 const TECHNICAL_SPEC_CONFIG: TechnicalSpecConfig[] = [
   { key: 'chassis', label: 'Chassis', icon: ChassisIcon },
-  { key: 'year', label: 'Year', icon: YearIcon },
-  { key: 'connectivity', label: 'Connectivity', icon: ConnectivityIcon },
   { key: 'water', label: 'Water', icon: WaterIcon },
-  { key: 'bathing', label: 'Bathing', icon: BathingIcon },
   { key: 'energy', label: 'Energy', icon: EnergyIcon },
   { key: 'insurance', label: 'Insurance', icon: InsuranceIcon },
   { key: 'capacity', label: 'Capacity', icon: CapacityIcon },
+  { key: 'bathing', label: 'Bathing', icon: BathingIcon },
+  { key: 'temperature', label: 'Temperature', icon: TemperatureIcon },
+  { key: 'sound', label: 'Sound', icon: SoundIcon },
+  { key: 'security', label: 'Security', icon: SecurityIcon },
 ]
 
 interface CaravanInfoProps {
@@ -120,7 +125,7 @@ export const CaravanInfo = ({ title, description, technicalSpecs, name, detailsH
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            {TECHNICAL_SPEC_CONFIG.map(({ key, label, icon: Icon }) => (
+            {TECHNICAL_SPEC_CONFIG.filter(({ key }) => technicalSpecs[key]).map(({ key, label, icon: Icon }) => (
               <div key={key} className="flex flex-col items-center gap-3 py-6 rounded-2xl bg-graybg/60 text-center">
                 <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white">
                   <Icon className="w-5 h-5" />

@@ -6,9 +6,10 @@ interface GridCardProps {
   description: string
   features: string[]
   image: string
+  slug: string
 }
 
-export const GridCard = ({ name, description, features, image }: GridCardProps) => (
+export const GridCard = ({ name, description, features, image, slug }: GridCardProps) => (
   <article className="flex flex-col bg-white rounded-b-2xl">
     <div className="relative h-60 overflow-hidden rounded-tr-4xl">
       <Image src={image} alt={name} fill className="object-cover" />
@@ -34,7 +35,7 @@ export const GridCard = ({ name, description, features, image }: GridCardProps) 
           texto="View Details"
           color={'white'}
           colorHover={'main-blue'}
-          href="/campers/pelican"
+          href={`/campers/${slug}`}
           arrow
         />
       </div>

@@ -4,7 +4,7 @@ import Link from 'next/link'
 const NAV_LINKS = [
   { label: 'About Road Birdie',        href: '/about'        },
   { label: 'The Road Birdie Fleet',    href: '#campers'      },
-  { label: 'FaQs',                     href: '/faqs'         },
+  { label: 'FaQs',                     href: '/#faqs'         },
   { label: 'Recommended Destinations', href: '/destinations' },
   { label: 'Contact',                  href: '/contact'      },
 ] as const

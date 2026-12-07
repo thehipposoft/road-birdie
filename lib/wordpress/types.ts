@@ -1,12 +1,14 @@
+// Cualquier campo puede venir vacío ("") si todavía no se cargó en WordPress
 export interface WordPressCamperTechnicalSpecs {
   chassis: string
-  year: string
-  connectivity: string
   water: string
-  bathing: string
   energy: string
   insurance: string
   capacity: string
+  bathing: string
+  temperature: string
+  sound: string
+  security: string
 }
 
 export interface WordPressCamperInformation {
@@ -18,9 +20,9 @@ export interface WordPressCamperInformation {
   kilometers: string
 }
 
-// "portada" es el id del media destacado en WordPress
+// "portada" es el id del media destacado en WordPress — puede venir como "" si no está cargado
 export interface WordPressCamperAcf {
-  portada: number
+  portada: number | string
   technical_specs: WordPressCamperTechnicalSpecs
   information: WordPressCamperInformation
 }
@@ -37,6 +39,7 @@ export interface WordPressCamperGalleryImage {
 }
 
 export interface WordPressCamper {
+  slug: string
   title: {
     rendered: string
   }

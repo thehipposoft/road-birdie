@@ -65,8 +65,8 @@ export const Features = () => (
           </div>
 
           <div className="absolute bottom-0 left-0 right-0 flex bg-main-yellow">
-            <div className="flex items-center justify-center bg-graybg rounded-r-2xl">
-              <Image src={"/assets/images/logo/logo-footer.png"} alt='' width={120} height={60} />
+            <div className="relative w-28 h-28 shrink-0 bg-graybg rounded-r-2xl">
+              <Image src={"/assets/images/logo/logo-footer.png"} alt='' fill className="object-contain" />
             </div>
             <div className="flex flex-1 items-center lg:gap-20 bg-main-yellow lg:pl-20 py-5">
               <div>
